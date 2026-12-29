@@ -1,6 +1,6 @@
 # Releasing the library
 
-The source for each released skill lives under `skills/live/`, and skills still being finished live under `skills/in-progress/`. GitHub Releases holds the downloadable ZIPs. Keep the release tag, source commit, and package contents together so a download can be traced to its source.
+The source for each released skill lives under `skills/live/`, skills still being finished live under `skills/in-progress/`, and retired skills live under `skills/deprecated/`. GitHub Releases holds the downloadable ZIPs. Keep the release tag, source commit, and package contents together so a download can be traced to its source.
 
 ## Add or update a skill
 
@@ -9,7 +9,7 @@ The source for each released skill lives under `skills/live/`, and skills still 
 3. Add or update its row in the [README catalog](../README.md#choose-a-skill), linking to its source and `https://github.com/GroundworkBusiness/groundwork-skills/releases/latest/download/<skill-name>.zip`.
 4. Run the checks and build below. Review the skill and its complete ZIP before publishing.
 
-The builder discovers every folder directly under `skills/live/` that contains `SKILL.md`. Adding a skill does not require changing the builder or maintaining a separate package list. The builder also checks the frontmatter and local Markdown links of skills under `skills/in-progress/`, but it does not package them, and the plugins do not load them.
+The builder discovers every folder directly under `skills/live/` that contains `SKILL.md`. Adding a skill does not require changing the builder or maintaining a separate package list. The builder also checks the frontmatter and local Markdown links of skills under `skills/in-progress/` and `skills/deprecated/`, but it does not package them, and the plugins do not load them.
 
 This repository is the home for the public skill sources. When a skill is also distributed in a Groundwork plugin, use the same source folder to build that package. Document any required tools, companion skills, plugin components, or setup in the library documentation. A skill brought over from a plugin may depend on resources beyond its own folder; include or explain those dependencies before sharing it as an individual download.
 
@@ -21,6 +21,15 @@ A skill under `skills/in-progress/` can be read and tried from the repository, b
 2. Move the folder with `git mv skills/in-progress/<skill-name> skills/live/<skill-name>`.
 3. Move its row from the README's In progress table to the catalog, with its ZIP link.
 4. Run the checks and build below, then publish a release that includes every current skill's ZIP.
+
+## Deprecate a skill
+
+A skill under `skills/deprecated/` can be read and copied from the repository, but it is left out of new releases and the plugins do not load it. To retire one:
+
+1. Move the folder with `git mv skills/live/<skill-name> skills/deprecated/<skill-name>`.
+2. Move its row from the README catalog to [skills/deprecated/README.md](../skills/deprecated/README.md), with its ZIP link pinned to the last release that included it: `releases/download/<tag>/<skill-name>.zip`. Add its name to the README's Deprecated section.
+3. Search for its old path and its `releases/latest/download` link wherever they are used. Both stop working: the path when the move reaches `main`, and the download when the next release is published.
+4. Run the checks and build below.
 
 ## Build and check
 

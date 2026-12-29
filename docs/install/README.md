@@ -37,7 +37,7 @@ Keep each package intact, including `references/`, `assets/`, or `agents/` when 
 
 If the skill folder contains only `SKILL.md` and its license, you can copy the instruction text into a chat before your request. That supplies instructions for the conversation; it does not install a reusable skill.
 
-Use the complete package for skills with supporting files. For example, Knowledge Base Builder includes a contract and companion skills that the main file refers to.
+Use the complete package for skills with supporting files. For example, Video Prototyper includes reference files, templates and scripts that the main file refers to.
 
 ## Confirm it is ready
 

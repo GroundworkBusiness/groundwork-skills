@@ -2,9 +2,9 @@
 
 Groundwork's library of AI skills, reusable workflows, and supporting resources, built by [Groundwork Business Consulting](https://groundworkbusiness.com).
 
-A skill is a saved set of instructions for a task you do more than once. Give your AI a way to ask better questions, carry work between sessions, organize knowledge, or check the tools you use. Pick the skills that fit your work, read them, and make them your own.
+A skill is a saved set of instructions for a task you do more than once. Give your AI a way to ask better questions, run several agents at once, carry work between sessions, or finish a session cleanly. Pick the skills that fit your work, read them, and make them your own.
 
-The library grows as Groundwork develops and shares skills. Each skill has its own folder, with the files it needs. `skills/live/` holds the released skills, and `skills/in-progress/` holds skills that are still being finished. The downloads and the plugin come from `skills/live/`. Installation guides and examples live in `docs/`.
+The library grows as Groundwork develops and shares skills. Each skill has its own folder, with the files it needs. `skills/live/` holds the released skills, `skills/in-progress/` holds skills that are still being finished, and `skills/deprecated/` holds retired ones. The downloads and the plugin come from `skills/live/`. Installation guides and examples live in `docs/`.
 
 ## Choose a skill
 
@@ -12,12 +12,8 @@ The library grows as Groundwork develops and shares skills. Each skill has its o
 | --- | --- | --- |
 | [Ask First](skills/live/ask-first/SKILL.md) | Asks useful questions and lays out a plan before acting. | [ZIP](https://github.com/GroundworkBusiness/groundwork-skills/releases/latest/download/ask-first.zip) |
 | [Handoff](skills/live/handoff/SKILL.md) | Writes a summary another chat, tool, or person can pick up. | [ZIP](https://github.com/GroundworkBusiness/groundwork-skills/releases/latest/download/handoff.zip) |
-| [Close-Out](skills/live/close-out/SKILL.md) | Checks the work and brings files and status up to date before you finish. | [ZIP](https://github.com/GroundworkBusiness/groundwork-skills/releases/latest/download/close-out.zip) |
-| [Brain Dump](skills/live/brain-dump/SKILL.md) | Turns a recorded walkthrough and your working files into structured knowledge. | [ZIP](https://github.com/GroundworkBusiness/groundwork-skills/releases/latest/download/brain-dump.zip) |
-| [Knowledge Base Builder](skills/live/knowledge-base-builder/SKILL.md) | Plans and builds a file-based knowledge base, with companion skills for adding, finding, and checking knowledge. | [ZIP](https://github.com/GroundworkBusiness/groundwork-skills/releases/latest/download/knowledge-base-builder.zip) |
-| [Connector Check](skills/live/connector-check/SKILL.md) | Reviews what an AI connection can access and do, and whether it earns its place. | [ZIP](https://github.com/GroundworkBusiness/groundwork-skills/releases/latest/download/connector-check.zip) |
-| [Routine Builder](skills/live/routine-builder/SKILL.md) | Designs a recurring task, including its schedule, autonomy, and boundaries. | [ZIP](https://github.com/GroundworkBusiness/groundwork-skills/releases/latest/download/routine-builder.zip) |
-| [Skill Check](skills/live/skill-check/SKILL.md) | Reads a skill or plugin's files and reports what it does, what deserves attention, and what could not be checked. | [ZIP](https://github.com/GroundworkBusiness/groundwork-skills/releases/latest/download/skill-check.zip) |
+| [Close-Out](skills/live/close-out/SKILL.md) | Closes a work session: saves what is worth keeping, clears out disposable files, corrects stale notes, runs the checks, and reports what is done. It can delete files and make Git commits. | [ZIP](https://github.com/GroundworkBusiness/groundwork-skills/releases/latest/download/close-out.zip) |
+| [Orchestrator](skills/live/orchestrator/SKILL.md) | Makes the main chat a control plane for agents: it keeps task lists, delegates in parallel or in sequence, checks what comes back, and brings you the approvals and finished work. Needs a tool that can start subagents. | [ZIP](https://github.com/GroundworkBusiness/groundwork-skills/releases/latest/download/orchestrator.zip) |
 
 Each ZIP contains one complete skill folder and its license. Downloads live in [GitHub Releases](https://github.com/GroundworkBusiness/groundwork-skills/releases). The editable originals live in [skills/live/](skills/live/).
 
@@ -33,6 +29,10 @@ These skills work but are still being finished, so their instructions may change
 | [Meeting Recap](skills/in-progress/meeting-recap/SKILL.md) | Turns meeting notes, a transcript, or a recording into a recap of what was decided, who owes what by when, and what is still open, as Markdown and a PDF in your own brand. |
 | [Skill Prep](skills/in-progress/skill-prep/SKILL.md) | Audits one skill folder for readiness to share publicly and writes a spec of what to change: private references, house style, history, undeclared dependencies, packaging problems, and gaps against the authoring guidance. It changes nothing itself. |
 | [Video Prototyper](skills/in-progress/video-prototyper/SKILL.md) | Plans, prototypes and builds explainer, tutorial, course and product videos as web pages, with optional narration, music and generated pictures or clips, and exports them to MP4. Works with any speech, music, image or video tool, and stops for your pick at four points: the look, the voice, the music and the timing. Needs Python, Node and ffmpeg. |
+
+## Deprecated
+
+Brain Dump, Connector Check, Knowledge Base Builder, Routine Builder and Skill Check are retired. They are no longer updated, and new releases and the plugins leave them out. Their folders and last ZIPs are in [skills/deprecated/](skills/deprecated/README.md).
 
 ## How to add one
 
@@ -65,13 +65,11 @@ codex plugin marketplace add GroundworkBusiness/groundwork-skills
 codex plugin add groundwork-skills@groundwork-skills
 ```
 
-The plugin brings every skill in the library. To skip one, turn it off in your tool, or add skills one at a time as described above.
+The plugin brings every skill in `skills/live/`. To skip one, turn it off in your tool, or add skills one at a time as described above.
 
 ## Read it before you run it
 
-Skills give an AI instructions on your behalf. Read the files before adding one, including skills from this library. [Skill Check](skills/live/skill-check/SKILL.md) can help you do that reading.
-
-The [example Skill Check report](docs/examples/skill-check/README.md) shows the report format using an invented target. It is an illustration, not a finding about a real product.
+Skills give an AI instructions on your behalf. Read the files before adding one, including skills from this library.
 
 ## Environment
 
@@ -95,5 +93,4 @@ Built by [Groundwork Business Consulting](https://groundworkbusiness.com). AI bu
 
 - [Installation overview](docs/install/README.md)
 - [Skill source folders](skills/)
-- [Example report](docs/examples/skill-check/README.md)
 - [Releasing the library](docs/releasing.md)

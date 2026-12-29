@@ -23,7 +23,7 @@
     "defaultPrompt": [
       "Ask me questions before you start this task.",
       "Hand this off so a new chat can pick it up.",
-      "Check this skill before I install it."
+      "Split this work across several agents and bring me the results."
     ]
   }
 }
