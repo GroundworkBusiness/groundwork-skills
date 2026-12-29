@@ -1,0 +1,32 @@
+{
+  "name": "lead-finder",
+  "version": "0.1.7",
+  "description": "Finds business leads that fit your own criteria with a managed swarm of fast agents, records a sourced yes-or-no decision on every business, and builds a prospect workbook and a live dashboard. Ships the lead-finder skill, its web, browser, manager and dashboard agents, commands, and hooks that keep the agents to their brief, record their usage and keep the run going while you talk.",
+  "author": {
+    "name": "Groundwork Business Consulting"
+  },
+  "keywords": [
+    "agent-skills",
+    "lead-generation",
+    "prospecting",
+    "sales"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Lead Finder",
+    "shortDescription": "Finds business leads that fit your own criteria with a managed swarm of fast agents, records a sourced yes-or-no decision on every business, and builds a prospect workbook and a live dashboard. Ships the lead-finder skill, its web, browser, manager and dashboard agents, commands, and hooks that keep the agents to their brief, record their usage and keep the run going while you talk.",
+    "longDescription": "One config describes the business and a good lead. The main chat runs background agents over slices of the search by place and angle, with browser agents for pages the web tools cannot read, merges duplicates, puts conflicts to the user, and builds an Excel workbook and an optional dashboard. Ratings of a sample feed proposed config edits, shown as a diff for the user's approval. Configs save themselves, and a search runs again for new leads, fresh, or as a check of its earlier leads that lists what changed. Each lead carries its email, contact page, contact form and request form, one row per location grouped by business, and the ID of the config that found it; a run can follow a yes business's other locations, and a finished run's missing contacts can be filled from its logs or by a contacts rerun. Reruns merge back into the first run's list. The dashboard is a Claude artifact in the user's own account, made from a shipped template: a background keeper agent refreshes it while the run goes, and the status and notes the user sets there carry into the workbook.",
+    "developerName": "Groundwork Business Consulting",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Find leads for my business.",
+      "Find more leads like my last search.",
+      "Rate a sample of my last lead search.",
+      "Check the leads from my last search again."
+    ]
+  }
+}

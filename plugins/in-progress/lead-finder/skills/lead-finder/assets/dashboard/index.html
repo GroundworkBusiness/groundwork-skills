@@ -1,0 +1,388 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.lf{display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.lf h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.lf h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.lf h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0}
+.lf p{margin:0}
+.lf-muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.lf-lead{max-width:72ch}
+.lf-tabs{display:flex;gap:var(--cds-gap-sm);border-bottom:1px solid var(--color-border-line)}
+.lf-tab{background:none;border:0;border-bottom:2px solid transparent;padding:var(--cds-pad-sm) var(--cds-pad-md);color:var(--color-fg-muted);font:inherit;cursor:pointer}
+.lf-tab[aria-selected="true"]{color:var(--color-fg);border-bottom-color:var(--color-fg)}
+.lf-sec{display:flex;flex-direction:column;gap:var(--cds-gap-xl)}
+.lf-block{display:flex;flex-direction:column;gap:var(--cds-gap-sm);min-width:0}
+.lf-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.lf-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md) var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-xs);min-width:0}
+.lf-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;line-height:1.2}
+.lf-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-xl)}
+.lf-chart{position:relative;width:100%;min-height:200px}
+.lf-chart svg{display:block}
+.lf-chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.lf-axis .domain,.lf-axis line{stroke:var(--cds-chart-axis)}
+.lf-grid line{stroke:var(--cds-chart-grid)}
+.lf-ref{stroke:var(--cds-chart-reference);stroke-dasharray:4 3}
+.lf-limit{stroke:var(--color-bad);stroke-width:2.5;stroke-dasharray:7 4;fill:none}
+.lf-chart text.lf-limit-t{fill:var(--color-bad);font-weight:var(--cds-font-weight-medium)}
+.lf-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm);font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:2}
+.lf-tip div:first-child{font-weight:var(--cds-font-weight-medium)}
+.lf-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs) var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.lf-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;background:var(--cds-chart-muted)}
+.lf-sw.lf-line{height:2px;vertical-align:3px}
+.lf-bars{display:flex;flex-direction:column;gap:var(--cds-gap-xs);font-size:var(--cds-font-size-caption)}
+.lf-bar{display:grid;grid-template-columns:minmax(110px,max-content) 1fr 4.5em;gap:var(--cds-gap-sm);align-items:center}
+.lf-bar>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.lf-track{height:12px;border-radius:2px;background:var(--cds-chart-grid);overflow:hidden;display:flex}
+.lf-track>span{display:block;height:100%}
+.lf-stack{display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.lf-wrap{overflow:auto;max-height:520px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.lf table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.lf th,.lf td{padding:var(--cds-pad-xs) var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap}
+.lf th{position:sticky;top:0;background:var(--color-bg);color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.lf .lf-l{text-align:left}
+.lf th[data-field]{cursor:pointer;user-select:none}
+.lf th[data-field]::after{content:" \2195";opacity:.4}
+.lf th[data-field]:hover,.lf th[data-field]:focus-visible{color:var(--color-fg)}
+.lf th[data-field]:hover::after,.lf th[data-field]:focus-visible::after{opacity:.9}
+.lf th.lf-s-asc,.lf th.lf-s-desc{color:var(--color-fg)}
+.lf th.lf-s-asc::after{content:" \2191" var(--sort-n,"");opacity:1}
+.lf th.lf-s-desc::after{content:" \2193" var(--sort-n,"");opacity:1}
+.lf-sortbar{margin:var(--cds-gap-xs) 0}
+.lf-chip button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.lf-chip button.lf-x{color:var(--color-fg-muted)}
+.lf td.lf-wide{white-space:normal;min-width:260px;text-align:left}
+.lf-cap{display:block;width:max-content;max-width:36ch;white-space:normal;overflow-wrap:break-word;text-align:left}
+.lf-cap.lf-r{max-width:44ch}.lf-cap.lf-s{max-width:26ch}
+.lf-clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.lf-cap a{display:inline-block;max-width:28ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;color:inherit}
+.lf .lf-runcol{display:none}.lf .lf-multi .lf-runcol{display:table-cell}
+.lf-cq{container-type:inline-size}
+.lf-subbox{position:sticky;left:8px;width:calc(100cqi - 50px);overflow-x:auto}
+.lf tr.lf-click{cursor:pointer}
+.lf tr.lf-click:hover td,.lf tr.lf-on td{background:var(--color-panel)}
+.lf td.lf-best{font-weight:var(--cds-font-weight-medium)}
+.lf td.lf-yes,.lf .lf-tag.lf-yes{color:var(--color-ok)}
+.lf .lf-tag{white-space:nowrap}
+.lf td.lf-biz{white-space:nowrap}
+.lf-disc{background:none;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);width:22px;height:22px;margin-right:6px;padding:0;font:inherit;font-size:11px;line-height:1;color:var(--color-fg-muted);cursor:pointer;vertical-align:middle}
+.lf-disc:hover,.lf-disc:focus-visible,.lf-disc[aria-expanded="true"]{color:var(--color-fg);border-color:var(--color-fg)}
+.lf-work{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--cds-gap-sm) var(--cds-gap-md);align-items:start;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md) var(--cds-pad-lg);max-width:640px}
+.lf-work[hidden]{display:none}
+.lf-work h3,.lf-work-actions,.lf-work p{grid-column:1/-1}
+.lf-work-field{color:var(--color-fg-muted);padding-top:4px}
+.lf-work input,.lf-work textarea{font:inherit;color:var(--color-fg);background:var(--color-bg, transparent);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:4px 8px;min-width:0;width:100%;box-sizing:border-box}
+.lf-work-actions{display:flex;gap:var(--cds-gap-sm)}
+.lf-work button{font:inherit;color:var(--color-fg);background:none;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:4px 12px;cursor:pointer}
+.lf-work button[type="submit"]{border-color:var(--color-fg)}
+.lf-pen{margin-right:4px}
+.lf tr.lf-detail>td{background:var(--color-panel);padding:var(--cds-pad-sm) var(--cds-pad-md) var(--cds-pad-md) 34px;white-space:normal}
+.lf tr.lf-detail p{margin:0 0 var(--cds-gap-xs)}
+.lf table.lf-sub{width:100%;background:var(--color-bg);border:1px solid var(--color-border-line)}
+.lf table.lf-sub th,.lf table.lf-sub td:not(.lf-nw){white-space:normal;overflow-wrap:normal}
+.lf table.lf-sub th,.lf table.lf-sub td{padding-left:var(--cds-pad-xs);padding-right:var(--cds-pad-xs)}
+.lf-sub .lf-cap{width:auto}.lf-sub .lf-cap.lf-s{min-width:12ch}.lf-sub tr.lf-why .lf-cap{max-width:none;width:0;min-width:100%}
+.lf table.lf-sub tr.lf-fact td{border-bottom:0}.lf table.lf-sub tr.lf-why td{padding-top:0}
+.lf-sub .lf-tag{white-space:normal}.lf .lf-tag>span{white-space:nowrap}.lf-sub a{max-width:10ch!important;white-space:nowrap}.lf table.lf-sub.lf-tight td.lf-em{white-space:normal}.lf table.lf-sub:not(.lf-tight) td.lf-em wbr{display:none}
+.lf table.lf-sub th{position:static;cursor:default}
+.lf table.lf-sub th::after{content:none}
+.lf table.lf-sub tr.lf-out td{opacity:.55}
+.lf td.lf-url a,.lf td.lf-links a{display:inline-block;max-width:28ch;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;color:inherit}
+.lf td.lf-links{white-space:normal;min-width:200px}
+.lf-controls{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm) var(--cds-gap-md);align-items:center}
+.lf-input{font:inherit;font-size:var(--cds-font-size-body);padding:var(--cds-pad-xs) var(--cds-pad-sm);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);min-width:220px}
+.lf-seg{display:inline-flex;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);overflow:hidden}
+.lf-seg button{background:none;border:0;border-right:1px solid var(--color-border-line);padding:var(--cds-pad-xs) var(--cds-pad-md);font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);cursor:pointer}
+.lf-seg button:last-child{border-right:0}
+.lf-seg button[aria-pressed="true"]{background:var(--color-panel);color:var(--color-fg)}
+.lf-chips{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs) var(--cds-gap-sm);align-items:center}
+.lf-chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--color-border-line);border-radius:999px;padding:2px 10px;background:var(--color-panel);font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg);cursor:pointer}
+.lf-chip span{color:var(--color-fg-muted)}
+.lf-fgrp{gap:4px}
+.lf-mode button{padding:1px 8px}.lf-mode button[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg)}
+.lf-filters{display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.lf-pick{border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md);display:flex;flex-direction:column;gap:var(--cds-gap-sm);max-width:900px}
+.lf-pick-head{display:flex;justify-content:space-between;gap:var(--cds-gap-md);align-items:baseline}
+.lf-pick-list{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs);max-height:180px;overflow:auto}
+.lf-val{border:1px solid var(--color-border-line);border-radius:999px;padding:2px 10px;background:none;font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg);cursor:pointer}
+.lf-val span{color:var(--color-fg-muted)}
+.lf-val[aria-pressed="true"]{background:var(--color-panel);border-color:var(--color-fg)}
+.lf-btn{border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);font:inherit;font-size:var(--cds-font-size-caption);padding:2px 12px;cursor:pointer}
+.lf-btn:hover{border-color:var(--color-fg)}
+.lf-link{background:none;border:0;padding:0;font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-decoration:underline;cursor:pointer}
+.lf-note{border-left:3px solid var(--color-warn);padding:var(--cds-pad-xs) var(--cds-pad-md);font-size:var(--cds-font-size-caption);max-width:84ch}
+.lf-map{position:relative;max-width:640px}
+.lf-stage{position:relative;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);overflow:hidden;cursor:grab}
+.lf-stage:active{cursor:grabbing}
+.lf-map svg{display:block;width:100%;height:auto}
+.lf-map path{stroke:var(--color-border-line);stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer}
+.lf-map path:hover{stroke:var(--color-fg);stroke-width:1.2}
+.lf-map .lf-ctx path{fill:var(--cds-chart-grid);fill-opacity:.25;stroke-dasharray:2 2}
+.lf-map path.lf-mesh{fill:none;pointer-events:none;cursor:default}
+.lf-map path.lf-mesh-county{stroke-width:.35;stroke-opacity:.7}
+.lf-town circle{cursor:pointer;fill:var(--color-bg);fill-opacity:.55;stroke:var(--color-fg);stroke-width:1.1}
+.lf-crumbs{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:var(--cds-font-size-caption);margin-bottom:var(--cds-gap-xs)}
+.lf-mapctl{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);overflow:hidden;background:var(--color-bg)}
+.lf-mapctl button{width:30px;height:30px;border:0;border-bottom:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);font:inherit;font-size:16px;line-height:1;cursor:pointer}
+.lf-mapctl button:last-child{border-bottom:0;font-size:13px}
+.lf-mapctl button:hover{background:var(--color-panel)}
+.lf-mono{font-family:var(--font-mono, ui-monospace, monospace);font-size:.92em}
+.lf-nw{white-space:nowrap}
+.lf-mapkey{display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--cds-gap-sm);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-sm)}
+.lf-step{display:inline-block;width:20px;height:10px;border-radius:2px}
+.lf-step+.lf-step{margin-left:-6px}
+.lf-map text{fill:var(--cds-text-secondary);font-size:11px;font-family:var(--font-anthropic-sans);pointer-events:none}
+.lf-cs .cs{display:none}
+.lf-cs.show-ov .ov,.lf-cs.show-tok .tok,.lf-cs.show-tool .tool,.lf-cs.show-all .cs{display:table-cell}
+.lf details{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.lf details dl{display:grid;grid-template-columns:max-content 1fr;gap:var(--cds-gap-xs) var(--cds-gap-md);margin:var(--cds-gap-sm) 0 0}
+.lf details dt{color:var(--color-fg)}
+.lf details dd{margin:0}
+@media print{.lf-tabs,.lf-controls,.lf-seg{display:none}#run-health{break-before:page}.lf-wrap{max-height:none;overflow:visible}}
+</style>
+
+<div class="lf">
+  <header class="lf-block" id="top">
+    <h1 id="title">Lead search run</h1>
+    <p class="lf-muted" id="snapshot-line">Config <b data-draw="num" data-source="runPicked" data-field="config" data-row="0" data-fmt="text" class="dash-skeleton">—</b> <span class="lf-mono">#<span data-draw="num" data-source="runPicked" data-field="config_hash" data-row="0" data-fmt="text">—</span></span>, mostly in <span data-draw="num" data-source="runPicked" data-field="area_searched" data-row="0" data-fmt="text">—</span>. Run <span class="lf-mono" data-draw="num" data-source="runPicked" data-field="run_id" data-row="0" data-fmt="text">—</span> ran from <span data-draw="num" data-source="runPicked" data-field="started" data-row="0" data-fmt="time" class="dash-skeleton">—</span> to <span data-draw="num" data-source="runPicked" data-field="finished" data-row="0" data-fmt="time" class="dash-skeleton">—</span>, <span data-draw="num" data-source="runPicked" data-field="minutes" data-row="0" data-fmt="one" class="dash-skeleton">—</span> minutes, in your time zone.</p>
+    <p class="lf-muted" id="runs-line" data-draw="runsLine" data-source="runCompare" hidden></p>
+    <p class="lf-note" id="state-line"><span data-draw="num" data-source="runPicked" data-field="state_note" data-row="0" data-fmt="text">—</span></p>
+    <p class="lf-lead" id="takeaway"><b data-draw="num" data-source="leadTotals" data-field="yes" data-row="0" class="dash-skeleton">—</b> yes leads (<span data-draw="num" data-source="leadTotals" data-field="yes_locations" data-row="0">—</span> locations) from <b data-draw="num" data-source="leadTotals" data-field="businesses" data-row="0" class="dash-skeleton">—</b> businesses (<span data-draw="num" data-source="leadTotals" data-field="locations" data-row="0">—</span> locations) checked. Agents have spent <b data-draw="num" data-source="spendAll" data-field="total_tokens" data-row="0" data-fmt="short" class="dash-skeleton">—</b> tokens, about <b data-draw="num" data-source="spendAll" data-field="cost_usd" data-row="0" data-fmt="usd" class="dash-skeleton">—</b>, which is <b data-draw="num" data-source="spendAll" data-field="cost_per_yes" data-row="0" data-fmt="usd3" class="dash-skeleton">—</b> per yes.</p>
+    <nav class="lf-tabs" role="tablist" aria-label="Views">
+      <button class="lf-tab" id="tab-leads" role="tab" data-tab="leads" aria-selected="true">Leads</button>
+      <button class="lf-tab" id="tab-run" role="tab" data-tab="run-health" aria-selected="false">How the run ran</button>
+    </nav>
+  </header>
+
+  <section class="lf-sec" id="leads" role="tabpanel" aria-labelledby="tab-leads">
+    <div class="lf-block" id="lead-filter-block">
+      <div class="lf-controls">
+        <input class="lf-input" id="lead-q" type="search" placeholder="Search name, website, town, type, contacts, links or reason" aria-label="Search businesses">
+      </div>
+      <div class="lf-filters" id="lead-filters" data-draw="filters" data-ns="lead" data-source="leadFilters leadPick"></div>
+      <p class="lf-muted">Set each filter to must or any: a location shows when it matches every must filter and, if any filter is set to any, at least one of those. Values picked in one filter match any of them, and in Group by business a business shows when any of its locations matches.</p>
+    </div>
+
+    <div class="lf-cards" id="lead-cards">
+      <div class="lf-card" id="card-shown"><span class="lf-muted">Businesses shown</span><span class="lf-big dash-skeleton" data-draw="num" data-source="leadSummary" data-field="shown" data-row="0">—</span><span class="lf-muted">(<span data-draw="num" data-source="leadSummary" data-field="shown_locations" data-row="0">—</span> locations) of <span data-draw="num" data-source="leadSummary" data-field="total" data-row="0">—</span> checked (<span data-draw="num" data-source="leadSummary" data-field="total_locations" data-row="0">—</span> locations)</span></div>
+      <div class="lf-card" id="card-yes"><span class="lf-muted">Yes</span><span class="lf-big dash-skeleton" data-draw="num" data-source="leadSummary" data-field="yes" data-row="0">—</span><span class="lf-muted"><span data-draw="num" data-source="leadSummary" data-field="yes_share" data-row="0" data-fmt="pct">—</span> of those shown (<span data-draw="num" data-source="leadSummary" data-field="yes_locations" data-row="0">—</span> yes locations)</span></div>
+      <div class="lf-card" id="card-email"><span class="lf-muted">With an email</span><span class="lf-big dash-skeleton" data-draw="num" data-source="leadSummary" data-field="with_email" data-row="0">—</span><span class="lf-muted">yes and no; <span data-draw="num" data-source="leadSummary" data-field="yes_with_email" data-row="0">—</span> of them yes. <span data-draw="num" data-source="leadSummary" data-field="with_phone" data-row="0">—</span> with a phone</span></div>
+      <div class="lf-card" id="card-contact"><span class="lf-muted">With a contact name</span><span class="lf-big dash-skeleton" data-draw="num" data-source="leadSummary" data-field="with_contact" data-row="0">—</span><span class="lf-muted">yes and no; <span data-draw="num" data-source="leadSummary" data-field="yes_with_contact" data-row="0">—</span> of them yes</span></div>
+      <div class="lf-card" id="card-forms"><span class="lf-muted">With a request form</span><span class="lf-big dash-skeleton" data-draw="num" data-source="leadSummary" data-field="with_request_form" data-row="0">—</span><span class="lf-muted">such as a new-vendor, booking or quote form; <span data-draw="num" data-source="leadSummary" data-field="with_contact_page" data-row="0">—</span> with a contact page</span></div>
+      <div class="lf-card" id="card-browser"><span class="lf-muted">Found by the browser re-read</span><span class="lf-big dash-skeleton" data-draw="num" data-source="leadSummary" data-field="by_browser" data-row="0">—</span><span class="lf-muted">pages the web reader was refused</span></div>
+      <div class="lf-card" id="card-again"><span class="lf-muted">Found more than once</span><span class="lf-big dash-skeleton" data-draw="num" data-source="leadSummary" data-field="found_again" data-row="0">—</span><span class="lf-muted">by two or more agents</span></div>
+    </div>
+
+    <div class="lf-grid2" id="where-row">
+      <div class="lf-block" id="map-block">
+        <h2 id="map-head">Where they are</h2>
+        <div class="lf-controls">
+          <div class="lf-seg" role="group" aria-label="Shade the map by" id="map-metric"><button data-v="businesses" aria-pressed="true">Businesses</button><button data-v="yes" aria-pressed="false">Yes</button><button data-v="yes_share" aria-pressed="false">Yes share</button></div>
+        </div>
+        <p class="lf-muted">Click an area to see the areas inside it, or to filter by it when it has none. Click a town to filter by it. Drag to move; pinch, Ctrl-scroll or the buttons to zoom.</p>
+        <div class="lf-map dash-skeleton" id="lead-map" data-draw="leadMap" data-source="mapAt mapRegions mapTowns placeTree" style="min-height:300px"></div>
+        <p class="lf-muted" id="map-caption" data-draw="mapCaption" data-source="mapAt">—</p>
+      </div>
+      <div class="lf-block" id="group-block">
+        <h2 id="lead-group-head">Group the businesses shown</h2>
+        <div class="lf-controls">
+          <label class="lf-muted" for="lead-group">Group by</label>
+          <select class="dash-select" id="lead-group"><option value="county">County</option><option value="status">Status</option><option value="city">Town</option><option value="state">State or province</option><option value="country">Country</option><option value="decision">Decision</option><option value="search">Search</option><option value="level">Confidence level</option><option value="method">How it was found</option><option value="found_via">Found via</option><option value="has_email">Has an email</option><option value="has_phone">Has a phone</option><option value="has_contact">Has a contact name</option><option value="has_contact_page">Has a contact page</option><option value="has_contact_form">Has a contact form</option><option value="has_request_form">Has a request form</option><option value="has_other_contacts">Has other contacts</option><option value="locations_total">Locations the business has</option><option value="store_type">Store type</option><option value="model_effort">Model · effort</option><option value="agent_kind">Agent kind</option><option value="found_by">Agent</option><option value="search_area">Search area</option><option value="search_store_type">Searched store type</option><option value="times_found">Times found</option><option value="location_from">Location from</option><option value="run_id">Run</option><option value="config">Config</option></select>
+        </div>
+        <p class="lf-muted">Click a group to filter by it. A business counts in each group one of its locations is in.</p>
+        <div class="lf-sortbar" data-draw="sortBar" data-table="lead-group-table"></div>
+        <div class="lf-wrap" style="max-height:440px">
+          <table id="lead-group-table" data-source="leadGroups" data-row-key="group">
+            <thead><tr><th class="lf-l" data-field="group">Group</th><th data-field="businesses">Businesses</th><th data-field="locations">Locations</th><th data-field="yes">Yes</th><th data-field="yes_share">Yes share</th><th data-field="with_email">Email</th><th data-field="with_phone">Phone</th><th data-field="with_contact">Contact</th><th data-field="with_contact_page">Contact page</th><th data-field="with_request_form">Request form</th></tr></thead>
+            <tbody data-draw="leadGroupRows"></tbody>
+          </table>
+        </div>
+        <h3 id="levels-head">Confidence of the businesses shown</h3>
+        <p class="lf-muted">5 Stated: the business says it. 4 Shown: a page shows it. 3 Inferred: reasoned from what was read. 2 Unchecked. 1 Unread.</p>
+        <div class="lf-legend"><span><span class="lf-sw" style="background:var(--color-ok)"></span>yes</span><span><span class="lf-sw"></span>no</span></div>
+        <div class="lf-bars dash-skeleton" id="levels" data-draw="levels" data-source="leadLevels" style="min-height:90px"></div>
+      </div>
+    </div>
+
+    <div class="lf-block" id="lead-table-block">
+      <h2 id="lead-table-head">Leads</h2>
+      <p class="lf-muted">One row per location, with all its details. Group by business shows one line per business with its best contacts; press ▸ beside a name to see its locations. Press ✎ to save a business's status and notes: everyone who can open this dashboard sees them, only its editors can save them, and the run's workbook copies them in.</p>
+      <div class="lf-controls">
+        <span class="lf-muted">Rows</span>
+        <div class="lf-seg" role="group" aria-label="Rows" id="lead-rows"><button data-v="loc" aria-pressed="true">Locations</button><button data-v="biz" aria-pressed="false">Group by business</button></div>
+        <span class="lf-controls" data-draw="openCtl" data-source="leadBiz"></span>
+      </div>
+      <p class="lf-muted" data-draw="leadCaption" data-source="leadSummary">—</p>
+      <form class="lf-work" id="lead-work" hidden>
+        <h3 id="lead-work-head">Status and notes: <span data-draw="workName" data-source="leadBiz">—</span></h3>
+        <label class="lf-work-field" for="lead-work-status">Status</label>
+        <input id="lead-work-status" list="lead-status-choices" autocomplete="off">
+        <datalist id="lead-status-choices"><option value="to contact"></option><option value="contacted"></option><option value="replied"></option><option value="meeting set"></option><option value="not a fit"></option></datalist>
+        <label class="lf-work-field" for="lead-work-notes">Notes</label>
+        <textarea id="lead-work-notes" rows="3"></textarea>
+        <div class="lf-work-actions"><button type="submit">Save</button><button type="button" id="lead-work-close">Close</button></div>
+        <p class="lf-muted" id="lead-work-saved" hidden>Saved.</p>
+        <p id="lead-work-unsaved" hidden>That wasn't saved: only the dashboard's editors can save status and notes.</p>
+      </form>
+      <div class="lf-rows" id="loc-box">
+        <div class="lf-sortbar" data-draw="sortBar" data-table="loc-table"></div>
+        <div class="lf-wrap">
+          <table id="loc-table" data-source="leadView" data-row-key="key">
+            <thead><tr><th class="lf-l" data-field="name">Business</th><th class="lf-l" data-field="decision">Decision</th><th class="lf-l" data-field="status">Status</th><th class="lf-l" data-field="notes">Notes</th><th class="lf-l" data-field="city">Town</th><th class="lf-l" data-field="county">County</th><th class="lf-l" data-field="state">State</th><th class="lf-l" data-field="email">Email</th><th class="lf-l" data-field="phone">Phone</th><th class="lf-l" data-field="contact">Contact</th><th class="lf-l" data-field="contact_page">Contact page</th><th class="lf-l" data-field="contact_form">Contact form</th><th class="lf-l" data-field="request_form">Request form</th><th class="lf-l" data-field="other_contacts">Other contacts</th><th data-field="level">Level</th><th class="lf-l" data-field="store_type">Store type</th><th data-field="locations_label">Locations found / has</th><th class="lf-l" data-field="method">Found by</th><th class="lf-l" data-field="found_via">Found via</th><th class="lf-l" data-field="found_by">Agent</th><th data-field="found_at">Found at</th><th class="lf-l" data-field="model_effort">Model · effort</th><th data-field="times_found">Times found</th><th class="lf-l lf-runcol" data-field="runs">Runs</th><th class="lf-l" data-field="sources">Pages read</th><th class="lf-l" data-field="reason">Reason</th></tr></thead>
+            <tbody data-draw="locRows"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="lf-rows" id="biz-box" hidden>
+        <div class="lf-sortbar" data-draw="sortBar" data-table="lead-table"></div>
+        <div class="lf-wrap lf-cq">
+          <table id="lead-table" data-source="leadBiz" data-row-key="key">
+            <thead><tr><th class="lf-l" data-field="name">Business</th><th class="lf-l" data-field="decision">Decision</th><th class="lf-l" data-field="status">Status</th><th class="lf-l" data-field="notes">Notes</th><th data-field="locations_label">Locations found / has</th><th class="lf-l" data-field="email">Email</th><th class="lf-l" data-field="phone">Phone</th><th class="lf-l" data-field="contact_page">Contact page</th><th class="lf-l" data-field="request_form">Request form</th><th class="lf-l" data-field="contact">Contact</th><th data-field="level">Level</th><th class="lf-l" data-field="store_type">Store type</th><th class="lf-l" data-field="city">Town</th><th class="lf-l" data-field="county">County</th><th class="lf-l" data-field="state">State</th><th class="lf-l" data-field="method">Found by</th><th class="lf-l" data-field="found_by">Agent</th><th data-field="found_at">Found at</th><th class="lf-l" data-field="model_effort">Model · effort</th><th data-field="times_found">Times found</th><th class="lf-l" data-field="reason">Reason</th></tr></thead>
+            <tbody data-draw="leadRows"></tbody>
+          </table>
+          <template id="lf-loc-head"><thead><tr><th class="lf-l">Town</th><th class="lf-l">Decision</th><th>Level</th><th class="lf-l">Phone</th><th class="lf-l">Email</th><th class="lf-l">Contact</th><th class="lf-l">Contact page</th><th class="lf-l">Contact form</th><th class="lf-l">Request form</th><th class="lf-l">Other contacts</th><th class="lf-l">Found via</th><th class="lf-l">Agent · found at</th><th class="lf-l">Pages read</th></tr></thead></template>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lf-sec" id="run-health" role="tabpanel" aria-labelledby="tab-run" hidden>
+    <div class="lf-block" id="runs-block" data-draw="runPick" data-source="runCompare" hidden></div>
+    <p class="lf-lead" id="run-takeaway">Agents filled <b data-draw="num" data-source="slots" data-field="slot_use" data-row="0" data-fmt="pct" class="dash-skeleton">—</b> of the slots on average (<span data-draw="num" data-source="slots" data-field="slots_note" data-row="0" data-fmt="text">—</span>), and ran below half the slots for <b data-draw="num" data-source="slots" data-field="dip_minutes" data-row="0" data-fmt="one" class="dash-skeleton">—</b> minutes<span data-draw="dipWhen" data-source="dips"></span>. <span data-draw="mixLine" data-source="byProfile"></span></p>
+
+    <div class="lf-cards" id="run-cards">
+      <div class="lf-card" id="card-runtime"><span class="lf-muted">Runtime</span><span class="lf-big dash-skeleton" data-draw="num" data-source="runPicked" data-field="minutes" data-row="0" data-fmt="one">—</span><span class="lf-muted">minutes; <span data-draw="num" data-source="headline" data-field="agent_minutes" data-row="0" data-fmt="int">—</span> agent-minutes</span></div>
+      <div class="lf-card" id="card-agents"><span class="lf-muted">Agents launched</span><span class="lf-big dash-skeleton" data-draw="num" data-source="headline" data-field="agents" data-row="0">—</span><span class="lf-muted"><span data-draw="num" data-source="headline" data-field="web_agents" data-row="0">—</span> web search, <span data-draw="num" data-source="headline" data-field="browser_agents" data-row="0">—</span> browser, <span data-draw="num" data-source="headline" data-field="working" data-row="0">—</span> working</span></div>
+      <div class="lf-card" id="card-tokens"><span class="lf-muted">Tokens</span><span class="lf-big dash-skeleton" data-draw="num" data-source="headline" data-field="total_tokens" data-row="0" data-fmt="short">—</span><span class="lf-muted"><span data-draw="num" data-source="headline" data-field="input_tokens" data-row="0" data-fmt="short">—</span> in, <span data-draw="num" data-source="headline" data-field="output_tokens" data-row="0" data-fmt="short">—</span> out, <span data-draw="num" data-source="headline" data-field="cache_read_tokens" data-row="0" data-fmt="short">—</span> cache read, <span data-draw="num" data-source="headline" data-field="cache_write_tokens" data-row="0" data-fmt="short">—</span> cache write</span></div>
+      <div class="lf-card" id="card-cost"><span class="lf-muted">Estimated cost</span><span class="lf-big dash-skeleton" data-draw="num" data-source="headline" data-field="cost_usd" data-row="0" data-fmt="usd">—</span><span class="lf-muted"><span data-draw="num" data-source="headline" data-field="cost_per_yes" data-row="0" data-fmt="usd3">—</span> per yes · <span data-draw="num" data-source="headline" data-field="tokens_per_yes" data-row="0" data-fmt="short">—</span> tokens per yes</span></div>
+      <div class="lf-card" id="card-calls"><span class="lf-muted">Tool calls</span><span class="lf-big dash-skeleton" data-draw="num" data-source="headline" data-field="tool_calls" data-row="0">—</span><span class="lf-muted"><span data-draw="num" data-source="headline" data-field="research_calls" data-row="0">—</span> research, <span data-draw="num" data-source="headline" data-field="bookkeeping_calls" data-row="0">—</span> bookkeeping, <span data-draw="num" data-source="headline" data-field="browser_calls" data-row="0">—</span> browser</span></div>
+      <div class="lf-card" id="card-yes-rate"><span class="lf-muted">Yes rate per check</span><span class="lf-big dash-skeleton" data-draw="num" data-source="headline" data-field="yes_rate" data-row="0" data-fmt="pct">—</span><span class="lf-muted"><span data-draw="num" data-source="headline" data-field="yes" data-row="0">—</span> yes of <span data-draw="num" data-source="headline" data-field="checked" data-row="0">—</span> checks</span></div>
+      <div class="lf-card" id="card-fails"><span class="lf-muted">Pages refused</span><span class="lf-big dash-skeleton" data-draw="num" data-source="headline" data-field="refused_share" data-row="0" data-fmt="pct">—</span><span class="lf-muted"><span data-draw="num" data-source="headline" data-field="failed_steps" data-row="0">—</span> failed steps in all</span></div>
+    </div>
+
+    <div class="lf-block" id="tokens-block">
+      <h2 id="tokens-head">Where the tokens went</h2>
+      <p class="lf-muted">Per agent, by model and effort. Cache reads are the context each turn re-reads, so they grow with the number of turns. Point at a segment for its tokens and cost.</p>
+      <div class="lf-legend"><span><span class="lf-sw" data-c="3"></span>input</span><span><span class="lf-sw" data-c="4"></span>cache write</span><span><span class="lf-sw" data-c="2"></span>cache read</span><span><span class="lf-sw" data-c="6"></span>output</span></div>
+      <div class="lf-chart dash-skeleton" id="token-split" data-draw="tokenSplit" data-source="headline byProfile" style="min-height:120px"></div>
+      <p class="lf-muted">Prices: <span data-draw="num" data-source="prices" data-field="source" data-row="0" data-fmt="text">—</span>.</p>
+    </div>
+
+    <div class="lf-block" id="at-once">
+      <h2 id="at-once-head">Agents at once, against their limit</h2>
+      <div class="lf-controls">
+        <div class="lf-seg" role="group" aria-label="Which agents" id="conc-view"><button data-v="all" aria-pressed="true">All agents</button><button data-v="web" aria-pressed="false">Web search</button><button data-v="browser" aria-pressed="false">Browser</button></div>
+        <div class="lf-legend" data-draw="profileLegend" data-source="byProfile"></div>
+      </div>
+      <div class="lf-chart dash-skeleton" id="conc-chart" data-draw="conc" data-source="concView dips run" style="min-height:230px"></div>
+    </div>
+
+    <div class="lf-grid2" id="activity-row">
+      <div class="lf-block" id="decisions-block">
+        <h2 id="decisions-head">Decisions over time</h2>
+        <div class="lf-controls">
+          <label class="lf-muted" for="dec-by">Split by</label>
+          <select class="dash-select" id="dec-by"><option value="model_effort">Model · effort</option><option value="decision">Decision</option><option value="agent_kind">Agent kind</option><option value="method">How it was found</option><option value="level">Confidence level</option></select>
+          <div class="lf-seg" role="group" aria-label="Show" id="dec-measure"><button data-v="all" aria-pressed="true">All</button><button data-v="yes" aria-pressed="false">Yes vs all</button><button data-v="share" aria-pressed="false">Yes share</button></div>
+        </div>
+        <p class="lf-muted">Running totals of businesses decided, credited to the agent that checked each one first. In Yes vs all, solid lines are yes and the dotted line in the same colour is everything that setup decided.</p>
+        <div class="lf-chart dash-skeleton" id="decisions-chart" data-draw="decisions" data-source="decView" style="min-height:240px"></div>
+      </div>
+      <div class="lf-block" id="activity-block">
+        <h2 id="activity-head">Tool calls every 30 seconds</h2>
+        <div class="lf-legend"><span><span class="lf-sw" data-c="3"></span>web searches</span><span><span class="lf-sw" data-c="4"></span>pages read</span><span><span class="lf-sw" style="background:var(--color-bad)"></span>pages refused</span><span><span class="lf-sw" data-c="5"></span>browser reads</span></div>
+        <div class="lf-chart dash-skeleton" id="activity-chart" data-draw="activity" data-source="activity run" style="min-height:220px"></div>
+      </div>
+    </div>
+
+    <div class="lf-block" id="tools-block">
+      <h2 id="tools-head">Every tool call, by tool</h2>
+      <div class="lf-controls">
+        <div class="lf-seg" role="group" aria-label="Which agents" id="tool-view"><button data-v="all" aria-pressed="true">All agents</button><button data-v="web" aria-pressed="false">Web search</button><button data-v="browser" aria-pressed="false">Browser</button></div>
+        <div class="lf-seg" role="group" aria-label="Count" id="tool-per"><button data-v="total" aria-pressed="true">Total</button><button data-v="agent" aria-pressed="false">Per agent</button></div>
+      </div>
+      <p class="lf-muted" data-draw="toolCaption" data-source="toolTotals">—</p>
+      <div class="lf-legend"><span><span class="lf-sw" data-c="3"></span>research</span><span><span class="lf-sw" data-c="7"></span>bookkeeping (the run's own notes)</span><span><span class="lf-sw" data-c="5"></span>browser</span><span><span class="lf-sw"></span>session</span></div>
+      <p class="lf-muted">Per agent divides each tool's calls by the number of agents shown. Hover a bar for its calls and how many agents used it.</p>
+      <div class="lf-bars dash-skeleton" id="tool-bars" data-draw="toolBars" data-source="toolTotals" style="min-height:200px"></div>
+    </div>
+
+    <div class="lf-block" id="mix">
+      <h2 id="mix-head">Results by model and effort</h2>
+      <p class="lf-muted">Web-search agents only. Per-agent figures are averages; minutes and budget use count finished agents.</p>
+      <div class="lf-sortbar" data-draw="sortBar" data-table="mix-table"></div>
+      <div class="lf-wrap">
+        <table id="mix-table" data-source="byProfile" data-row-key="profile">
+          <thead><tr><th class="lf-l" data-field="profile">Model · effort</th><th data-field="agents">Agents</th><th data-field="checked">Checked</th><th data-field="yes">Yes</th><th data-field="yes_rate">Yes rate</th><th data-field="tokens_per_yes">Tokens per yes</th><th data-field="cost_per_yes">Cost per yes</th><th data-field="yes_per_agent">Yes per agent</th><th data-field="minutes_avg">Minutes</th><th data-field="calls_per_agent">Tool calls</th><th data-field="tokens_per_agent">Tokens per agent</th><th data-field="output_per_agent">Output per agent</th><th data-field="budget_used_avg">Budget used</th><th data-field="hit_limit">Hit a limit</th></tr></thead>
+          <tbody data-draw="mixRows"></tbody>
+        </table>
+      </div>
+      <h3 id="budget-head">How each agent stopped</h3>
+      <div class="lf-legend"><span><span class="lf-sw" style="background:var(--color-warn)"></span>hit search limit</span><span><span class="lf-sw" style="background:var(--color-bad)"></span>hit read limit</span><span><span class="lf-sw"></span>stopped early</span><span><span class="lf-sw" style="background:var(--cds-chart-reference)"></span>working</span></div>
+      <div class="lf-stack dash-skeleton" id="budget" data-draw="budget" data-source="budgetUse" style="min-height:80px"></div>
+    </div>
+
+    <div class="lf-block" id="browser">
+      <h2 id="browser-head">Browser fallback</h2>
+      <p class="lf-muted">Pages the web reader was refused go to a queue for browser agents, which read them in the real browser.</p>
+      <div class="lf-grid2">
+        <div class="lf-block">
+          <h3>Pages sent to the browser, and pages it read</h3>
+          <div class="lf-legend"><span><span class="lf-sw lf-line" style="background:var(--cds-chart-reference)"></span>sent, running total</span><span><span class="lf-sw lf-line" data-c="5"></span>browser reads, running total</span></div>
+          <div class="lf-chart dash-skeleton" id="browser-chart" data-draw="browserQ" data-source="browser_queue activity" style="min-height:200px"></div>
+        </div>
+        <div class="lf-block">
+          <h3>What happened to the <span data-draw="num" data-source="runPicked" data-field="pages_for_browser" data-row="0">—</span> pages</h3>
+          <div class="lf-bars dash-skeleton" id="browser-out" data-draw="browserOut" data-source="browser_pages" style="min-height:120px"></div>
+        </div>
+      </div>
+      <p class="lf-note" id="tab-cap-note"><b data-draw="num" data-source="headline" data-field="browser_quick_fail" data-row="0">—</b> browser agents ended at once with nothing read: with more than one running, the browser pane's tab cap was reached.</p>
+    </div>
+
+    <div class="lf-block" id="drill">
+      <h2 id="drill-head">Every agent: filter, group and compare</h2>
+      <div class="lf-controls">
+        <input class="lf-input" id="agent-q" type="search" placeholder="Search agent, area, store type or note" aria-label="Search agents">
+        <label class="lf-muted" for="agent-group">Group by</label>
+        <select class="dash-select" id="agent-group"><option value="profile">Model · effort</option><option value="kind">Kind</option><option value="status">Status</option><option value="place">Search area</option><option value="store_type">Searched store type</option><option value="stopped">How it stopped</option><option value="model">Model</option></select>
+        <div class="lf-seg" role="group" aria-label="Columns" id="agent-cols"><button data-v="ov" aria-pressed="true">Overview</button><button data-v="tok" aria-pressed="false">Tokens</button><button data-v="tool" aria-pressed="false">Tool calls</button><button data-v="all" aria-pressed="false">Everything</button></div>
+      </div>
+      <div class="lf-filters" id="agent-filters" data-draw="filters" data-ns="agent" data-source="agentFilters agentPick"></div>
+      <p class="lf-muted">Click a group to filter the agents by it.</p>
+      <div class="lf-sortbar" data-draw="sortBar" data-table="agent-group-table" data-source="agentGroups agentsx"></div>
+      <div class="lf-wrap" style="max-height:360px">
+        <table id="agent-group-table" class="lf-cs show-ov" data-source="agentGroups" data-row-key="group">
+          <thead data-draw="agentGroupHead" data-source="agentGroups agentsx"></thead>
+          <tbody data-draw="agentGroupRows" data-source="agentGroups agentsx"></tbody>
+        </table>
+      </div>
+      <p class="lf-muted" data-draw="agentCaption" data-source="agentView agentsx">—</p>
+      <div class="lf-sortbar" data-draw="sortBar" data-table="agent-table" data-source="agentsx"></div>
+      <div class="lf-wrap">
+        <table id="agent-table" class="lf-cs show-ov" data-source="agentView" data-row-key="agent">
+          <thead data-draw="agentHead" data-source="agentsx"></thead>
+          <tbody data-draw="agentRows" data-source="agentView agentsx"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <details id="definitions">
+      <summary>What the numbers mean</summary>
+      <dl>
+        <dt>Live and settled</dt><dd>While the run is going, the page shows each answer as it lands. At the end the run merges duplicates and settles conflicting answers, so totals can move.</dd>
+        <dt>Businesses and checks</dt><dd>The Leads view counts each business once. The run view counts checks: a business two agents checked counts twice there.</dd>
+        <dt>Tokens</dt><dd>Every token each agent's turns used, read from its transcript: input, cache write, cache read and output. Cache reads repeat the context on every turn.</dd>
+        <dt>Estimated cost</dt><dd>Tokens times the per-million prices listed under the token chart. It is an estimate from those prices, not a bill.</dd>
+        <dt>Per yes</dt><dd>All tokens or cost so far ÷ yes decisions so far, running agents included.</dd>
+        <dt>Slot use</dt><dd>Agents running, averaged over the run so far, ÷ the slot limit.</dd>
+        <dt>Bookkeeping calls</dt><dd>Calls to the run's own notebook: claiming a slice, logging a business, checking what was already seen.</dd>
+        <dt>Budget used</dt><dd>The larger of searches ÷ search limit and page reads ÷ read limit, for each agent.</dd>
+        <dt>Location</dt><dd>Town from the business's own address when it gave one, else the area its agent searched. Areas come from a public boundary file fitted to where the run searched.</dd>
+      </dl>
+    </details>
+  </section>
+</div>
+
+<script src="app-1.js"></script>
+<script src="app-2.js"></script>
+<script src="app-3.js"></script>

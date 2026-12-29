@@ -1,0 +1,37 @@
+# Made-up example: a touring theater group looking for venues, with one slice in the browser
+# and browser agents re-reading pages the web tools could not.
+name = "touring-venues"
+
+[business]
+offer = "A touring family theater show that plays one or two nights per venue"
+serves = "Venues within a day's drive of [City]"
+good_customer = "A venue that books family shows and seats 200 to 800"
+
+[criteria]
+looking_for = "Performance venues that book touring family shows"
+core_criteria = ["a stage and seating for 200 to 800", "books outside performers"]
+nice_to_have = [{ signal = "a family or school series", weight = 3 }]  # weight: one of: -3 | -2 | -1 | 1 | 2 | 3
+deal_breakers = ["rents the space out only for private events"]
+
+[search]
+keywords = ["performing arts center", "community theater", "auditorium", "civic center"]
+fit_signals = ["season", "family series", "presenting"]
+places = ["[Town A]", "[Town B]", "[Town C]", "[Town D]"]
+
+[collect]
+one_row_per = "location"  # one of: business | location
+extra_columns = ["seats"]
+request_words = ["booking", "book a show", "performer application"]  # a performer: booking forms
+
+[run]
+split = "by_place"  # one of: grid | by_place | by_angle | same
+browser = "fallback"  # one of: off | fallback | on
+browser_slots = 2  # a number | *
+
+[[run.slices]]
+slice = "A01"
+mode = "browser"  # one of: web | browser
+
+[[run.slices]]
+slice = "A02"
+budget = { fetches = 40 }

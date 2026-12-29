@@ -1,0 +1,186 @@
+# lead-finder config
+#
+# One file per search. `leadbook.py init` turns it into the run folder: the
+# business packet, the criteria packet, the agent plan and the empty shared CSV.
+# Only three fields are required: business.offer, criteria.looking_for and
+# criteria.core_criteria. Everything else has a default.
+#
+# `leadbook.py init` saves every config it runs under its name, in
+# ~/.claude/lead-finder/configs/, so the next run can name it instead of a path.
+# The saved copy lists every setting below, so you can see each one, even the
+# ones that are off: a setting your config leaves out is added at its default.
+# Keep as many as you like, one per search. Lists can also be a path to a text
+# file with one entry per line (current_customers and known_answers often are).
+#
+# A setting with a set list of values says so first in its comment: `# one of:
+# a | b | c`. A number setting says `# a number`, or `# a number | *` when "*"
+# (in quotes) hands the number over. init writes any missing notes into the
+# saved copies of a config (never into your own file) and checks every value
+# against the same lists. It prints the config ID: the name and the first 8 hex
+# digits of the SHA-256 of the run folder's copy, so a lead row can be traced to
+# the exact config that found it.
+
+name = "short-name-for-this-search"     # names the run folder and the saved config
+# based_on = "other-search"             # this config is a copy of that saved one: its runs skip what that one's
+#                                       # runs checked (init --save-as and learn --apply --as set it; --fresh skips nothing)
+
+# ---------------------------------------------------------------- my business
+# The business doing the searching. Agents use it to judge whether a lead could
+# really buy from it. It never goes into a search query.
+[business]
+offer = ""              # REQUIRED. What you sell, and to whom, in a sentence
+serves = ""             # where and whom you can serve: a radius, regions, online
+good_customer = ""      # what your best customers have in common: size, type, need
+why_they_buy = []       # the reasons customers choose you
+price_point = ""        # your price level or the size of deal you suit
+proof = []              # results or credentials a lead would care about
+current_customers = []  # names or websites, or a file path; recorded as skips
+
+# ---------------------------------------------------------------- the lead
+[criteria]
+looking_for = ""        # REQUIRED. What a lead is, in one sentence
+core_criteria = []      # REQUIRED. What a yes is reasoned from. A yes needs a reason on each, not proof of each
+                        # (an older config's must_have is read the same way)
+nice_to_have = [        # weight: one of: -3 | -2 | -1 | 1 | 2 | 3. 1 (small plus) to 3 (strong plus); -1 to -3 is a minus signal that lowers the rank
+  # { signal = "more than one location", weight = 3 },
+  # { signal = "names a competitor it already uses", weight = -2 },
+]
+deal_breakers = []      # a page showing one means no. Only what a page can plainly show and what rules out a
+                        # sale whatever else is true; a softer worry is a nice_to_have with a minus weight
+counter_examples = []   # look like a fit but aren't, with why: "example.com: sells only to consumers"
+example_leads = []      # 2 to 5 websites of real good customers or leads: the best keyword source
+
+# Staff size, said here and nowhere else (not in core_criteria, deal_breakers,
+# nice_to_have or looking_for). Optional: leave it out when size doesn't matter.
+# Every lead then gets a staff and a staff_evidence column.
+# [criteria.size]
+# min = 5                  # fewer staff means no
+# max = 1000               # more staff means no
+# counts = "organization"  # one of: organization | office. The whole organization (a franchise location is its own), or the office or location read
+# prefer_min = 50          # this many or more ranks higher; prefer_max works the same way
+# prefer_weight = 2        # one of: 1 | 2 | 3. Like a nice-to-have
+
+# ---------------------------------------------------------------- search
+# How agents search. The playbook (references/search-playbook.md) says how to
+# fill this from the example leads.
+[search]
+keywords = []           # the words leads use about themselves, not yours
+angles = []             # search angles to split among agents; default: the keywords
+fit_signals = []        # phrases on a page that show a core criterion
+red_flags = []          # phrases that point to no
+negative_keywords = []  # words that mark a wrong result (jobs, careers, reviews)
+places = []             # towns or neighborhoods, not states; leave empty for online-only
+seed_sources = []       # URLs of directories, member lists or association pages
+blocked_domains = ["yelp.com", "facebook.com", "linkedin.com", "instagram.com"]
+allowed_domains = []    # rarely needed: restricts searches to these domains
+
+# ---------------------------------------------------------------- what to collect
+# Every lead gets name, website, email, phone, address, locations, locations_total
+# (the total the business says it has; blank when unknown), contact_name,
+# contact_title, contact_page, contact_form (only when it is on another page than
+# contact_page), request_form (a form made for what you offer) and other_contacts.
+# leadbook adds business_key, location_key, found_via, location_of, run_id and
+# config_id. A business is keyed by its website's domain, or with no website by
+# its name, town and state; a location by its business with its town and state.
+[collect]
+one_row_per = "location"  # one of: business | location. location: each branch or site is its own row
+extra_columns = []        # more columns beyond the ones above (the person to contact goes in contact_name
+                          # and contact_title, not here)
+contact_words = ["contact", "contact us", "get in touch", "reach us", "email us", "locations", "find us"]
+                          # menu and footer links that lead to the contact page, a contact form or the locations
+request_words = []        # links that lead to a form where the lead invites offers like yours. The main chat
+                          # fills these from business.offer: a seller "new vendor", "supplier", "become a
+                          # supplier"; a performer "booking", "book us"; a service "request for proposal", "bids".
+                          # Not "wholesale" or "quote": on a lead's site those pages are for its own buyers
+# After a yes, follow the business's other locations (one row each; needs one_row_per = "location").
+expand = "off"            # one of: on | off
+expand_search = "off"     # one of: on | off. on: search the web for its locations too; off: read its own site only
+expand_scope = "country"  # one of: county | state | country | *. Where, from the location it was found from; * = anywhere
+expand_cap = 10           # a number | *. The most other locations followed for each business; * = all of them
+expand_decision = "inherit"  # one of: inherit | verify. inherit: each found location takes the yes;
+                          # verify: an agent reads each one and decides it on its own
+
+# ---------------------------------------------------------------- the run
+# The main chat runs the agents like a small cluster: it keeps `slots` agents
+# working, launches the next slice as each one finishes, and stops when every
+# slice is done or the user says stop.
+#
+# A "*" (in quotes) hands a number over instead of fixing it: slots and
+# browser_slots to the run's scaling rule, agents to new slices the main chat
+# adds until the user says stop, a budget field to each agent, a backstop
+# field to nobody (that check-in is off).
+[run]
+model = "haiku"         # one of: haiku | sonnet. The agents' model
+effort = "low"          # one of: low | medium | high. Haiku at low is the cheapest; medium if agents stop early
+slots = 20              # a number | *. Most agents working at once; "*" = start at 10, grow by 2 to 20, back off when a shared rate limit refuses steps
+browser = "fallback"    # one of: off | fallback | on. fallback: browser agents re-read pages the web tools could not; on: every agent uses the browser
+browser_slots = 5       # a number | *. Most browser agents at once, counted inside slots; "*" = as many as pages wait, up to 5
+browser_model = ""      # one of: blank | haiku | sonnet. blank: the same as model
+browser_effort = ""     # one of: blank | low | medium | high. blank: the same as effort
+browser_search_url = "https://duckduckgo.com/html/?q={query}"
+agents = 0              # a number | *. How many slices to cut the search into; 0 = one per place-and-angle cell; "*" = keep adding slices until the user says stop
+new_slices = "ask"      # one of: ask | go. With agents = "*": ask the user before each new batch of slices, or go (add it and say so)
+join = "auto"           # one of: auto | off. With --prior: join the newest earlier run of this search, one list and one dashboard
+manager = "main"        # one of: main | agent. Who launches the agents. main: the main chat refills each slot as an agent finishes (fastest);
+                        # agent: a lead-manager agent launches them in waves and the main chat stays free (about 1.5x the clock time)
+manager_model = "sonnet"   # one of: haiku | sonnet. The lead-manager agent's model, with manager = "agent"
+manager_effort = "medium"  # one of: low | medium | high. The lead-manager agent's effort
+split = "grid"          # one of: grid | by_place | by_angle | same. grid: place x angle; same: all alike
+# How slices take the cells: with agents = 0, one cell per slice. With fewer
+# agents than cells, the cells are dealt out in turn, so slice 1 takes cells 1,
+# 1 + agents, 1 + 2 x agents, ... For a grid the cells run place by place, so 12
+# places x 9 angles = 108 cells with agents = 36 gives each slice one angle
+# across 3 places. With more agents than cells, cells repeat and slices overlap.
+retry_min = 3           # refused pages waiting before a browser agent launches (any number once the slices are done)
+stuck_minutes = 5       # an agent with no logged step for this long shows as quiet
+output_dir = ""         # blank: a new folder under ~/.claude/lead-finder/runs/, kept after the run
+prior_runs = []         # earlier run folders or CSVs of leads whose businesses agents skip; "auto" = every kept run of this name
+
+# Share the slices between models and efforts. Shares are relative: 10 and 10
+# give half each, dealt out alternately so each gets a spread of places and
+# angles. Leave it out to run every slice on model and effort above.
+# [[run.mix]]
+# model = "haiku"       # one of: haiku | sonnet
+# effort = "low"        # one of: low | medium | high
+# share = 10
+# [[run.mix]]
+# model = "haiku"       # one of: haiku | sonnet
+# effort = "medium"     # one of: low | medium | high
+# share = 10
+
+[run.budget]            # per slice, unless a slice below overrides it; "*" = the agent decides when its slice is used up
+searches = 10           # a number | *
+fetches = 30            # a number | *
+max_leads = 25          # a number | *. Yes decisions before the agent stops
+contact_reads = 1       # a number. Extra reads per yes lead, beyond fetches, for its contact page and forms; 0 turns them off
+
+[run.retry_budget]      # per browser retry agent
+searches = 5            # a number | *
+fetches = 15            # a number | *
+max_leads = 25          # a number | *
+
+[run.totals]            # for the whole run; 0 means no cap
+searches = 0            # a number | *
+fetches = 0             # a number | *
+target = 0              # a number | *. Stop every agent once this many unique yes leads (rows) exist
+
+[run.backstop]          # pause and ask the user whether to keep going; "*" turns one off
+check_in_minutes = 30   # a number | *. This long after the first launch, and after each resume
+tokens = 10000000       # a number | *. After the agents have used this many more tokens; the tally shows tokens per agent
+
+# Give one slice its own places, angles, seed pages, mode or budget. Repeat
+# the block for each. `leadbook.py init` prints the slice IDs (A01, A02, ...).
+# [[run.slices]]
+# slice = "A03"
+# places = ["Town C"]
+# angles = ["member directory"]
+# seeds = ["https://example.org/members"]
+# mode = "browser"     # one of: web | browser
+# model = "sonnet"      # one of: haiku | sonnet
+# effort = "medium"     # one of: low | medium | high
+# budget = { fetches = 60 }
+
+# ---------------------------------------------------------------- check
+[check]
+known_answers = []      # leads you already know fit, held back to score the run (not shown to agents)
+rate_sample = 20        # how many decisions go into rate-me.csv to rate: yes and no, across the confidence levels

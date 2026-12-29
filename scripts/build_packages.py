@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -18,6 +19,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SKILL_SOURCES = ROOT / "skills"
 SKILLS = SKILL_SOURCES / "live"
+PLUGIN_SOURCES = ROOT / "plugins"
+STAGES = ("live", "in-progress", "deprecated")
 SKIP = {".git", ".venv", "__pycache__", ".pytest_cache", "archive", "sandbox", "dist"}
 
 
@@ -52,6 +55,21 @@ def validate_skill(path: Path) -> None:
         raise ValueError(f"Invalid skill name: {path.relative_to(ROOT)}")
     if not isinstance(description, str) or not 1 <= len(description.strip()) <= 1024:
         raise ValueError(f"Missing or oversized description: {path.relative_to(ROOT)}")
+
+
+def validate_plugin(folder: Path) -> None:
+    where = folder.relative_to(ROOT)
+    path = folder / ".claude-plugin" / "plugin.json"
+    if not path.is_file():
+        raise ValueError(f"Missing .claude-plugin/plugin.json: {where}")
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(manifest, dict) or manifest.get("name") != folder.name:
+        raise ValueError(f"Plugin name must match its folder: {where}")
+    for key in ("version", "description", "license"):
+        if not isinstance(manifest.get(key), str) or not manifest[key].strip():
+            raise ValueError(f"Plugin manifest needs a {key}: {where}")
+    if not (folder / "README.md").is_file():
+        raise ValueError(f"Missing README.md: {where}")
 
 
 def check_markdown_links(paths: list[Path]) -> int:
@@ -108,12 +126,15 @@ def main() -> None:
     if not skills:
         raise ValueError("No skills found")
     all_files = files_under(ROOT)
-    skill_files = [path for path in all_files if path.name == "SKILL.md" and path.is_relative_to(SKILL_SOURCES)]
+    skill_files = [path for path in all_files if path.name == "SKILL.md" and path.relative_to(ROOT).parts[0] in ("skills", "plugins")]
     for path in skill_files:
         validate_skill(path)
+    plugins = sorted(path for stage in STAGES for path in (PLUGIN_SOURCES / stage).iterdir() if path.is_dir())
+    for path in plugins:
+        validate_plugin(path)
     links = check_markdown_links(all_files)
     packages = {skill.name: package_files(skill) for skill in skills}
-    print(f"PASS: {len(skills)} packages, {len(skill_files)} skill headers, {links} local Markdown file links")
+    print(f"PASS: {len(skills)} packages, {len(skill_files)} skill headers, {len(plugins)} plugins, {links} local Markdown file links")
     if args.check:
         return
 

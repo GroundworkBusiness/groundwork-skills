@@ -4,7 +4,7 @@ Groundwork's library of AI skills, reusable workflows, and supporting resources,
 
 A skill is a saved set of instructions for a task you do more than once. Give your AI a way to ask better questions, run several agents at once, carry work between sessions, finish a session cleanly, or get a skill ready to share. Pick the skills that fit your work, read them, and make them your own.
 
-The library grows as Groundwork develops and shares skills. Each skill has its own folder, with the files it needs. `skills/live/` holds the released skills, `skills/in-progress/` holds skills that are still being finished, and `skills/deprecated/` holds retired ones. The downloads and the plugin come from `skills/live/`. Installation guides and examples live in `docs/`.
+The library grows as Groundwork develops and shares skills. Each skill has its own folder, with the files it needs. `skills/live/` holds the released skills, `skills/in-progress/` holds skills that are still being finished, and `skills/deprecated/` holds retired ones. The downloads and the library plugin come from `skills/live/`. `plugins/` has the same three folders, for plugins of their own. Installation guides and examples live in `docs/`.
 
 ## Choose a skill
 
@@ -24,11 +24,27 @@ These skills work but are still being finished, so their instructions may change
 
 | Skill | What it does |
 | --- | --- |
-| [Agent Orchestrate](skills/in-progress/agent-orchestrate/SKILL.md) | A way of working with AI agents: the main chat plans, delegates, visualizes and decides while subagents do the work underneath it, so the chat stays free for your questions. Slices work so agents cannot collide, stages what depends on other work, has each agent stop and ask rather than guess, and shows the plan, the roster and the branches. Works in Claude Code, in Codex or the ChatGPT desktop app, and in Antigravity (the desktop app or the agy CLI), one provider per run. |
+| [Delegate](skills/in-progress/delegate/SKILL.md) | Runs one plan across several AI providers at once: Claude Code, Codex, Grok Build and Antigravity agents, launched through their command-line tools. Use it to have a different model review the work, or to use another provider's quota. |
 | [End to End](skills/in-progress/end-to-end/SKILL.md) | Runs a build or other multi-step task from start to finish on one approval. It reports likely blocks up front, keeps agents working on every step that is ready, checks the result, and ends with a review page of what was created and what to know. |
 | [Inline Widgets](skills/in-progress/inline-widgets/SKILL.md) | Draws answers as interactive visuals inside the chat: trees, lists, explainers, timelines, boards, comparisons, and charts. Needs a chat with the show_widget tool. |
 | [Meeting Recap](skills/in-progress/meeting-recap/SKILL.md) | Turns meeting notes, a transcript, or a recording into a recap of what was decided, who owes what by when, and what is still open, as Markdown and a PDF in your own brand. |
 | [Video Prototyper](skills/in-progress/video-prototyper/SKILL.md) | Plans, prototypes and builds explainer, tutorial, course and product videos as web pages, with optional narration, music and generated pictures or clips, and exports them to MP4. Works with any speech, music, image or video tool, and stops for your pick at four points: the look, the voice, the music and the timing. Needs Python, Node and ffmpeg. |
+
+## Plugins
+
+A plugin adds more than a skill can, such as agents, commands, hooks, or a mod that changes how Claude Code looks or behaves. These two are still being finished. They are for Claude Code, and installing the library does not install them.
+
+| Plugin | What it does |
+| --- | --- |
+| [Lead Finder](plugins/in-progress/lead-finder/README.md) | Finds business leads that fit your own criteria with a group of search agents, records a sourced yes-or-no decision on every business, and builds a workbook and an optional live dashboard. It gathers only what businesses publish, and never contacts anyone. |
+| [Subagent View](plugins/in-progress/subagent-view/README.md) | A mod that shows the agents that are running in a band above the prompt, with each one's model, time, steps, tools and context. |
+
+To try one, clone this repository and start Claude Code with the plugin's full path:
+
+```sh
+git clone https://github.com/GroundworkBusiness/groundwork-skills
+claude --plugin-dir "$PWD/groundwork-skills/plugins/in-progress/subagent-view"
+```
 
 ## Deprecated
 
@@ -69,7 +85,7 @@ The plugin brings every skill in `skills/live/`. To skip one, turn it off in you
 
 ## Read it before you run it
 
-Skills give an AI instructions on your behalf. Read the files before adding one, including skills from this library.
+Skills give an AI instructions on your behalf, and plugins can also run code on your computer. Read the files before adding one, including those from this library.
 
 ## Environment
 
@@ -93,4 +109,5 @@ Built by [Groundwork Business Consulting](https://groundworkbusiness.com). AI bu
 
 - [Installation overview](docs/install/README.md)
 - [Skill source folders](skills/)
+- [Plugin source folders](plugins/)
 - [Releasing the library](docs/releasing.md)

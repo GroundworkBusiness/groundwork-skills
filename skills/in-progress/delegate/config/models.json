@@ -1,0 +1,40 @@
+{
+  "$schema": "../schemas/config.schema.json",
+  "schema_version": 1,
+  "roles": {
+    "planner": "deep",
+    "builder": "standard",
+    "researcher": "standard",
+    "reviewer": "standard",
+    "adversarial-reviewer": "deep"
+  },
+  "role_agents": {
+    "planner": null,
+    "builder": null,
+    "researcher": null,
+    "reviewer": null,
+    "adversarial-reviewer": null
+  },
+  "providers": {
+    "claude": {
+      "deep": { "model": null, "effort": null },
+      "standard": { "model": null, "effort": null },
+      "fast": { "model": null, "effort": null }
+    },
+    "codex": {
+      "deep": { "model": null, "effort": null },
+      "standard": { "model": null, "effort": null },
+      "fast": { "model": null, "effort": null }
+    },
+    "grok": {
+      "deep": { "model": null, "effort": null },
+      "standard": { "model": null, "effort": null },
+      "fast": { "model": null, "effort": null }
+    },
+    "agy": {
+      "deep": { "model": null, "effort": null },
+      "standard": { "model": null, "effort": null },
+      "fast": { "model": null, "effort": null }
+    }
+  }
+}
