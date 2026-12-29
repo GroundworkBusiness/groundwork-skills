@@ -1,0 +1,41 @@
+# Made-up example: a linen service looking for medical offices to supply.
+name = "clinic-linens"
+
+[business]
+offer = "Scrubs, towel and gown rental and laundering for medical, dental and veterinary offices"
+serves = "Within 40 miles of [City]"
+good_customer = "A practice with two or more offices that needs fresh linens every week"
+why_they_buy = ["laundering to infection-control standards", "one contract covering every office"]
+price_point = "Weekly service contracts, mid-market"
+current_customers = ["examplefamilydental.com", "Example Animal Hospital"]
+
+[criteria]
+looking_for = "Independent medical, dental and veterinary practices with a physical office"
+core_criteria = ["a physical office in the service area", "an independent practice, not part of a hospital system"]
+nice_to_have = [  # weight: one of: -3 | -2 | -1 | 1 | 2 | 3
+  { signal = "more than one office", weight = 3 },
+  { signal = "a new office opening", weight = 2 },
+  { signal = "names a linen or uniform service it already uses", weight = -2 },
+]
+deal_breakers = ["part of a hospital system"]
+example_leads = ["https://example-dental-group.com"]
+
+[search]
+keywords = ["family dentistry", "dental clinic", "veterinary hospital", "urgent care clinic"]
+fit_signals = ["our locations", "now open", "new office"]
+red_flags = ["a member of [Large] Health"]
+negative_keywords = ["jobs", "careers", "reviews"]
+places = ["[Town A]", "[Town B]", "[Town C]"]
+seed_sources = ["https://example-dental-association.org/find-a-dentist"]
+
+[collect]
+request_words = ["request for proposal", "bids", "vendors"]  # a service: the lead's requests for quotes
+
+[run]
+split = "grid"   # one of: grid | by_place | by_angle | same. 3 places x 4 keywords: 12 slices
+
+[run.totals]
+target = 100  # a number | *
+
+[check]
+known_answers = ["https://example-pediatric-dental.com"]

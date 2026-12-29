@@ -1,0 +1,82 @@
+{
+ "layers": {
+  "countries": {
+   "file": "countries.topo.json.gz",
+   "objects": [
+    "countries"
+   ]
+  },
+  "us": {
+   "file": "us.topo.json.gz",
+   "objects": [
+    "states",
+    "counties"
+   ]
+  },
+  "admin1": {
+   "file": "admin1.topo.json.gz",
+   "objects": [
+    "admin1"
+   ]
+  }
+ },
+ "draw": {
+  "countries": {
+   "keep": 0.06,
+   "dp": 2,
+   "min_part": 0.004
+  },
+  "states": {
+   "keep": 0.15,
+   "dp": 3,
+   "min_part": 0.002
+  },
+  "counties": {
+   "keep": 0.35,
+   "dp": 3
+  }
+ },
+ "towns": {
+  "United States": {
+   "file": "towns-us.tsv.gz",
+   "columns": [
+    "state",
+    "town",
+    "lat",
+    "lon"
+   ]
+  }
+ },
+ "postcodes": {
+  "United States": {
+   "file": "postcodes-us.tsv.gz",
+   "columns": [
+    "zip",
+    "lat",
+    "lon"
+   ]
+  }
+ },
+ "sources": {
+  "world": {
+   "from": "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json",
+   "built": "2026-12-08"
+  },
+  "us": {
+   "from": "https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/counties-10m.json",
+   "built": "2026-12-08"
+  },
+  "admin1": {
+   "from": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_1_states_provinces.geojson",
+   "built": "2026-12-08"
+  },
+  "zcta": {
+   "from": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_zcta_national.zip",
+   "built": "2026-12-08"
+  },
+  "places": {
+   "from": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip",
+   "built": "2026-12-08"
+  }
+ }
+}

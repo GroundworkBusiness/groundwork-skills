@@ -1,0 +1,12 @@
+{
+  "name": "subagent-view",
+  "version": "0.4.1",
+  "description": "Shows running agents in a band above the prompt, one row each: a dot in the color of its agent file, the task, the agent's name, model, time, steps, tool calls and context. Press the task to open its transcript, or ▸ for details. Where the app asks for it, the dot also shows on the agent's row in Background tasks.",
+  "author": {
+    "name": "Groundwork Business Consulting",
+    "url": "https://groundworkbusiness.com"
+  },
+  "homepage": "https://github.com/GroundworkBusiness/groundwork-skills",
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

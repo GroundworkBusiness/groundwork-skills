@@ -31,6 +31,16 @@ A skill under `skills/deprecated/` can be read and copied from the repository, b
 3. Search for its old path and its `releases/latest/download` link wherever they are used. Both stop working: the path when the move reaches `main`, and the download when the next release is published.
 4. Run the checks and build below.
 
+## Plugins
+
+`plugins/` holds plugins of their own, in the same three folders: `live/`, `in-progress/` and `deprecated/`. Each plugin has its own folder with `.claude-plugin/plugin.json`, a `README.md`, and the skills, agents, commands, hooks and tests it needs. The manifest's `name` must match the folder, and it must have a `version`, a `description` and a `license`.
+
+- The builder checks the manifest, the skills inside a plugin, and its local Markdown links. It does not package plugins.
+- A plugin in `in-progress/` is read and tried from the repository. The marketplace does not list it.
+- To release one, finish it, run `claude plugin validate <folder>` and its own tests, move it to `plugins/live/` with `git mv`, add it to `.claude-plugin/marketplace.json` with `"source": "./plugins/live/<name>"`, and move its README row.
+- Raise the version with every change to a released plugin. Installed copies update only when the version changes.
+- To retire one, move it to `plugins/deprecated/` and take it out of the marketplace.
+
 ## Build and check
 
 Use the [maintainer environment](../README.md#environment):
@@ -41,7 +51,7 @@ uv run python scripts/build_packages.py --check
 uv run python scripts/build_packages.py
 ```
 
-The builder checks skill frontmatter and local Markdown file links. It then produces one complete ZIP per top-level skill, includes the MIT license in each, verifies the ZIP contents against the source, and writes `dist/SHA256SUMS`.
+The builder checks skill frontmatter, plugin manifests and local Markdown file links. It then produces one complete ZIP per top-level skill, includes the MIT license in each, verifies the ZIP contents against the source, and writes `dist/SHA256SUMS`.
 
 The output is repeatable: unchanged sources produce identical ZIPs. `dist/` and the local environment are ignored by Git.
 

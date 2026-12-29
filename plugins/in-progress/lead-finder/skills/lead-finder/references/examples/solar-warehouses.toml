@@ -1,0 +1,36 @@
+# Made-up example: a commercial solar installer looking for buildings with large flat roofs.
+name = "solar-warehouses"
+
+[business]
+offer = "Rooftop solar for commercial buildings, designed, installed and financed with no upfront cost"
+serves = "Commercial buildings anywhere in [Region]"
+good_customer = "A company that owns and runs a warehouse or plant with a large flat roof and high daytime power use"
+why_they_buy = ["lower power bills from the first month", "no upfront cost", "one contractor from design to upkeep"]
+
+[criteria]
+looking_for = "Companies that own and occupy a warehouse, distribution center or plant with a large flat roof"
+core_criteria = ["owns or occupies a building of 50,000 square feet or more", "uses the building in the daytime: storage, distribution or production"]
+nice_to_have = [  # weight: one of: -3 | -2 | -1 | 1 | 2 | 3
+  { signal = "machinery or refrigeration running all day", weight = 3 },
+  { signal = "an energy or sustainability goal stated on its site", weight = 2 },
+]
+deal_breakers = ["already has rooftop solar", "a tenant in a building it does not control"]
+
+[search]
+keywords = ["distribution center", "warehouse", "logistics facility", "printing plant"]
+angles = ["distribution center", "printing plant", "industrial park tenants"]
+negative_keywords = ["jobs", "for lease", "space for rent"]
+places = ["[City A]", "[City B]"]
+
+[collect]
+extra_columns = ["roof_area", "industry"]
+request_words = ["request for proposal", "bids", "vendor registration"]  # a service: the lead's requests for quotes
+
+[run]
+split = "by_angle"  # one of: grid | by_place | by_angle | same
+browser = "off"  # one of: off | fallback | on
+
+[run.budget]
+searches = 8  # a number | *
+fetches = 20  # a number | *
+max_leads = 15  # a number | *

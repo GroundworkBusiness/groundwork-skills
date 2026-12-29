@@ -1,0 +1,79 @@
+{
+  "about": "The run dashboard: a Claude artifact made from the Data type. `page` lists the files written to the store as files/<name>, in order; `datasets` lists datasets/<id>. A `file` dataset is a file refresh.py writes to RUN/dashboard/, uploaded with upload_asset; `by` goes in its `updated.by`. A `store` dataset is saved rows the page writes. See references/dashboard.md.",
+  "page": [
+    "index.html",
+    "app-1.js",
+    "app-2.js",
+    "app-3.js"
+  ],
+  "datasets": {
+    "leads": {
+      "title": "Leads",
+      "file": "leads.csv",
+      "format": "csv",
+      "description": "Every business the run has checked, yes and no, one row per location: its run, config, when it was found, decision, level, how and by which agent it was found, contact fields, and where it is: town, county, state or province, country, latitude and longitude.",
+      "by": "lead-finder's refresh, from the run's leads (leads-final.csv once finalized); towns placed by postal code or town name, areas by the boundaries they fall in"
+    },
+    "places": {
+      "title": "Map boundaries",
+      "file": "places.json",
+      "format": "json",
+      "description": "The outlines the map draws, in latitude and longitude: each country holding a business, all its states or provinces, and the counties of states holding businesses.",
+      "by": "lead-finder's refresh, from Natural Earth countries and provinces and US Census states and counties, simplified"
+    },
+    "agents": {
+      "title": "Agents in the run",
+      "file": "agents.csv",
+      "format": "csv",
+      "description": "One row per agent: its model and effort, place and store type, timing, decisions, tokens spent by kind (input, cache write, cache read, output) and calls by tool.",
+      "by": "lead-finder's refresh, from the run's state and actions log"
+    },
+    "run": {
+      "title": "Run settings and state",
+      "file": "run.csv",
+      "format": "csv",
+      "description": "The run: its id, config name and config hash, start and finish times, slot limits, budgets, businesses checked, the browser queue, and whether the numbers are final.",
+      "by": "lead-finder's refresh, from the run's plan, state and config.toml (the hash is the first 8 characters of its SHA-256)"
+    },
+    "slot_history": {
+      "title": "Slot limit changes",
+      "file": "slot_history.csv",
+      "format": "csv",
+      "description": "Each time the number of agents allowed at once, or browser agents allowed at once, changed, in seconds from the start.",
+      "by": "lead-finder's refresh, from the commands that changed the slots"
+    },
+    "activity": {
+      "title": "Run activity every 30 seconds",
+      "file": "activity.csv",
+      "format": "csv",
+      "description": "Web searches, pages read and refused, rate limits, yes and no decisions and browser reads in each 30-second step.",
+      "by": "lead-finder's refresh, from the run's actions log"
+    },
+    "prices": {
+      "title": "Token prices",
+      "file": "prices.csv",
+      "format": "csv",
+      "description": "Price per million tokens for each model the run used, by token kind, with the page and date it was read from.",
+      "by": "lead-finder's price table, from platform.claude.com/docs/en/about-claude/pricing"
+    },
+    "browser_pages": {
+      "title": "Browser queue outcomes",
+      "file": "browser_pages.csv",
+      "format": "csv",
+      "description": "Pages in the browser queue by outcome.",
+      "by": "lead-finder's refresh, from the run's browser queue"
+    },
+    "browser_queue": {
+      "title": "Pages sent to the browser",
+      "file": "browser_queue.csv",
+      "format": "csv",
+      "description": "Refused pages added to the browser queue in each 30-second step.",
+      "by": "lead-finder's refresh, from the run's browser queue"
+    },
+    "worked": {
+      "title": "Status and notes",
+      "store": "data/worked",
+      "description": "The status and notes the dashboard's editors saved for each business, with when they saved them."
+    }
+  }
+}

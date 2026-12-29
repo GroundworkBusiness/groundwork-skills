@@ -1,6 +1,6 @@
 ---
 name: orchestrator
-description: Makes the main chat a control plane for agents, the way Kubernetes runs containers. It keeps task lists and delegates tasks to agents, in parallel, in sequence or both at once, starts, stops and restarts agents as state changes and events occur, moves context between them, checks what comes back, and brings the owner only approvals and finished assets to judge. Use when the owner says orchestrate, delegate, spin up agents or run these in parallel, when several requests arrive close together or while other work is running, or when one job splits into parts. Main chat only. Not for a single quick edit or question.
+description: Makes the main chat a control plane for agents, the way Kubernetes runs containers. It keeps task lists and delegates tasks to agents, in parallel, in sequence or both at once, starts, stops and restarts agents as state changes and events occur, moves context between them, checks what comes back, and brings the owner only approvals and finished assets to judge. Use when the owner says orchestrate, spin up agents or run these in parallel, when several requests arrive close together or while other work is running, or when one job splits into parts. Main chat only. Not for a single quick edit or question.
 ---
 
 # Orchestrator

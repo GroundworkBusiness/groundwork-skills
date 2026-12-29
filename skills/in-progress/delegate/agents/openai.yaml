@@ -1,0 +1,6 @@
+interface:
+  display_name: "Delegate"
+  short_description: "Hand work to agents on other model providers"
+  default_prompt: "Use $delegate to have one provider's agent build this and another provider's agent review it. Show me the plan, and run it once I say go."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,15 @@
+{
+  "name": "lead-finder",
+  "version": "0.1.7",
+  "description": "Finds business leads that fit your own criteria with a managed swarm of fast agents, records a sourced yes-or-no decision on every business, and builds a prospect workbook and a live dashboard. Ships the lead-finder skill, its web, browser, manager and dashboard agents, commands, and hooks that keep the agents to their brief, record their usage and keep the run going while you talk.",
+  "author": {
+    "name": "Groundwork Business Consulting"
+  },
+  "keywords": [
+    "agent-skills",
+    "lead-generation",
+    "prospecting",
+    "sales"
+  ],
+  "license": "MIT"
+}
