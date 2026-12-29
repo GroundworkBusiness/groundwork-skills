@@ -2,7 +2,7 @@
 
 Groundwork's library of AI skills, reusable workflows, and supporting resources, built by [Groundwork Business Consulting](https://groundworkbusiness.com).
 
-A skill is a saved set of instructions for a task you do more than once. Give your AI a way to ask better questions, run several agents at once, carry work between sessions, or finish a session cleanly. Pick the skills that fit your work, read them, and make them your own.
+A skill is a saved set of instructions for a task you do more than once. Give your AI a way to ask better questions, run several agents at once, carry work between sessions, finish a session cleanly, or get a skill ready to share. Pick the skills that fit your work, read them, and make them your own.
 
 The library grows as Groundwork develops and shares skills. Each skill has its own folder, with the files it needs. `skills/live/` holds the released skills, `skills/in-progress/` holds skills that are still being finished, and `skills/deprecated/` holds retired ones. The downloads and the plugin come from `skills/live/`. Installation guides and examples live in `docs/`.
 
@@ -14,6 +14,7 @@ The library grows as Groundwork develops and shares skills. Each skill has its o
 | [Handoff](skills/live/handoff/SKILL.md) | Writes a summary another chat, tool, or person can pick up. | [ZIP](https://github.com/GroundworkBusiness/groundwork-skills/releases/latest/download/handoff.zip) |
 | [Close-Out](skills/live/close-out/SKILL.md) | Closes a work session: saves what is worth keeping, clears out disposable files, corrects stale notes, runs the checks, and reports what is done. It can delete files and make Git commits. | [ZIP](https://github.com/GroundworkBusiness/groundwork-skills/releases/latest/download/close-out.zip) |
 | [Orchestrator](skills/live/orchestrator/SKILL.md) | Makes the main chat a control plane for agents: it keeps task lists, delegates in parallel or in sequence, checks what comes back, and brings you the approvals and finished work. Needs a tool that can start subagents. | [ZIP](https://github.com/GroundworkBusiness/groundwork-skills/releases/latest/download/orchestrator.zip) |
+| [Skill Prep](skills/live/skill-prep/SKILL.md) | Audits one skill folder for readiness to share publicly and writes a spec of what to change: private references, house style, history, undeclared dependencies, packaging problems, and gaps against the authoring guidance. It changes nothing itself. | [ZIP](https://github.com/GroundworkBusiness/groundwork-skills/releases/latest/download/skill-prep.zip) |
 
 Each ZIP contains one complete skill folder and its license. Downloads live in [GitHub Releases](https://github.com/GroundworkBusiness/groundwork-skills/releases). The editable originals live in [skills/live/](skills/live/).
 
@@ -27,7 +28,6 @@ These skills work but are still being finished, so their instructions may change
 | [End to End](skills/in-progress/end-to-end/SKILL.md) | Runs a build or other multi-step task from start to finish on one approval. It reports likely blocks up front, keeps agents working on every step that is ready, checks the result, and ends with a review page of what was created and what to know. |
 | [Inline Widgets](skills/in-progress/inline-widgets/SKILL.md) | Draws answers as interactive visuals inside the chat: trees, lists, explainers, timelines, boards, comparisons, and charts. Needs a chat with the show_widget tool. |
 | [Meeting Recap](skills/in-progress/meeting-recap/SKILL.md) | Turns meeting notes, a transcript, or a recording into a recap of what was decided, who owes what by when, and what is still open, as Markdown and a PDF in your own brand. |
-| [Skill Prep](skills/in-progress/skill-prep/SKILL.md) | Audits one skill folder for readiness to share publicly and writes a spec of what to change: private references, house style, history, undeclared dependencies, packaging problems, and gaps against the authoring guidance. It changes nothing itself. |
 | [Video Prototyper](skills/in-progress/video-prototyper/SKILL.md) | Plans, prototypes and builds explainer, tutorial, course and product videos as web pages, with optional narration, music and generated pictures or clips, and exports them to MP4. Works with any speech, music, image or video tool, and stops for your pick at four points: the look, the voice, the music and the timing. Needs Python, Node and ffmpeg. |
 
 ## Deprecated
