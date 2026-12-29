@@ -48,7 +48,7 @@ Ask Claude to launch an agent that takes a minute, such as "launch an Explore ag
 - Colors come from the project's `.claude/agents/` folder only, from the file named after the agent. Agents from your home folder or from a plugin get a dim dot.
 - The band refreshes every two seconds.
 - Steps and tool calls count from when the mod loaded. An agent that was already running starts at zero.
-- The code can also mark a row with 🚫, for an agent that a separate sandbox mod runs. That mod is not in this repository, so the mark does not show.
+- A row shows 🚫 when its agent runs in [Subagent Sandbox](../subagent-sandbox/README.md), if that mod is on too.
 
 ## Run the tests
 
