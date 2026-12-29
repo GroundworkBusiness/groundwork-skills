@@ -32,12 +32,13 @@ These skills work but are still being finished, so their instructions may change
 
 ## Plugins
 
-A plugin adds more than a skill can, such as agents, commands, hooks, or a mod that changes how Claude Code looks or behaves. These two are still being finished. They are for Claude Code, and installing the library does not install them.
+A plugin adds more than a skill can, such as agents, commands, hooks, or a mod that changes how Claude Code looks or behaves. These three are still being finished. They are for Claude Code, and installing the library does not install them.
 
 | Plugin | What it does |
 | --- | --- |
 | [Lead Finder](plugins/in-progress/lead-finder/README.md) | Finds business leads that fit your own criteria with a group of search agents, records a sourced yes-or-no decision on every business, and builds a workbook and an optional live dashboard. It gathers only what businesses publish, and never contacts anyone. |
 | [Subagent View](plugins/in-progress/subagent-view/README.md) | A mod that shows the agents that are running in a band above the prompt, with each one's model, time, steps, tools and context. |
+| [Subagent Sandbox](plugins/in-progress/subagent-sandbox/README.md) | A mod for Linux that runs an agent's shell commands offline, with your home folder hidden and changes kept to the agent's own worktree. Its other tools, such as Read and WebFetch, are not sandboxed. Read its limits first. |
 
 To try one, clone this repository and start Claude Code with the plugin's full path:
 

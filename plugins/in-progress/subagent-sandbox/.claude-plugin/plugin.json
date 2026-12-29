@@ -1,0 +1,12 @@
+{
+  "name": "subagent-sandbox",
+  "version": "0.2.0",
+  "description": "On Linux, runs the Bash and Monitor commands of an agent whose launch description starts with sandbox:, and of the agents it starts, through bubblewrap: no network, home folders hidden, and writes only to its git worktree and the git files a commit needs. When the sandbox cannot run, the command is refused. The agent's other tools, such as Read and WebFetch, are not sandboxed.",
+  "author": {
+    "name": "Groundwork Business Consulting",
+    "url": "https://groundworkbusiness.com"
+  },
+  "homepage": "https://github.com/GroundworkBusiness/groundwork-skills",
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}
